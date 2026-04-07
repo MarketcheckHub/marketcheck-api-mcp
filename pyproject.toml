@@ -1,0 +1,53 @@
+[project]
+name = "marketcheck-api-mcp"
+version = "2.0.0"
+description = "MCP Server providing AI applications with access to MarketCheck automotive APIs — vehicle search, price prediction, VIN decoding, and market analytics."
+authors = [
+    {name = "MarketCheck", email = "support@marketcheck.com"}
+]
+readme = "README.md"
+license = {text = "MIT"}
+keywords = ["mcp", "marketcheck", "automotive", "vehicle-search", "price-prediction", "vin-decoder"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "fastmcp>=3.1.0",
+    "httpx>=0.25.0",
+    "starlette>=0.37.0",
+    "uvicorn>=0.24.0",
+    "click>=8.1.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+]
+requires-python = ">=3.12"
+
+[project.urls]
+Homepage = "https://www.marketcheck.com"
+Documentation = "https://docs.marketcheck.com/docs/get-started/mcp-server/introduction"
+Repository = "https://github.com/marketcheck/marketcheck-api-mcp"
+Issues = "https://github.com/marketcheck/marketcheck-api-mcp/issues"
+
+[project.scripts]
+marketcheck-mcp = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "tools",
+    "services",
+    "resources",
+    "utils",
+]
+
+[tool.uv]
+dev-dependencies = []
